@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "YouTube Independent Scroll",
+  "version": "1.0.0",
+  "description": "Enables independent scrolling for video and recommendation panels on YouTube watch pages.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/watch*"
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/watch*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
